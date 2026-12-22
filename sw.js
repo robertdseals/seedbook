@@ -1,4 +1,4 @@
-const CACHE_NAME = 'seedbook-v1';
+const CACHE_NAME = 'seedbook-v2';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,9 +7,9 @@ const APP_SHELL = [
   './data/zones.js',
   './data/plants.js',
   './manifest.webmanifest',
-  './assets/icon-192.png',
-  './assets/icon-512.png',
-  './assets/apple-touch-icon.png',
+  './assets/icon-192.png?v=2',
+  './assets/icon-512.png?v=2',
+  './assets/apple-touch-icon.png?v=2',
   './assets/hero-banner.jpg'
 ];
 

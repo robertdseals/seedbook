@@ -1,4 +1,4 @@
-const CACHE_NAME = 'seedbook-v2';
+const CACHE_NAME = 'seedbook-v3';
 const APP_SHELL = [
   './',
   './index.html',
@@ -7,9 +7,9 @@ const APP_SHELL = [
   './data/zones.js',
   './data/plants.js',
   './manifest.webmanifest',
-  './assets/icon-192.png?v=2',
-  './assets/icon-512.png?v=2',
-  './assets/apple-touch-icon.png?v=2',
+  './assets/icon-192.png?v=3',
+  './assets/icon-512.png?v=3',
+  './assets/apple-touch-icon.png?v=3',
   './assets/hero-banner.jpg'
 ];
 
@@ -32,15 +32,41 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
   if (url.origin !== location.origin) return;
 
+  const isHtmlOrManifest =
+    event.request.mode === 'navigate' ||
+    url.pathname.endsWith('/') ||
+    url.pathname.endsWith('.html') ||
+    url.pathname.endsWith('.webmanifest');
+
+  if (isHtmlOrManifest) {
+    // Network-first so app updates and new logos appear right away when online
+    event.respondWith(
+      fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Stale-while-revalidate for JS, CSS, and images
   event.respondWith(
     caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (!response || response.status !== 200 || response.type !== 'basic') return response;
-        const clone = response.clone();
-        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
-        return response;
-      }).catch(() => caches.match('./index.html'));
+      const networkFetch = fetch(event.request)
+        .then((response) => {
+          if (response && response.status === 200 && response.type === 'basic') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => cached);
+      return cached || networkFetch;
     })
   );
 });

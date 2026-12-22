@@ -1318,7 +1318,7 @@
             <button type="button" class="btn btn-secondary btn-sm" id="resetDemoBtn">Reset Demo</button>
             <button type="button" class="btn btn-danger btn-sm" id="clearDataBtn">Clear All</button>
           </div>
-          ${deferredInstallPrompt ? `<button type="button" class="btn btn-primary btn-sm" id="installPwaBtn" style="margin-top:10px;width:100%;">Install Seedbook on Home Screen</button>` : ''}
+          ${deferredInstallPrompt ? `<button type="button" class="btn btn-primary btn-sm" id="installPwaBtn" style="margin-top:10px;width:100%;">Install Shaley Gardens on Home Screen</button>` : ''}
           <p class="field-hint" style="margin-top:8px;">All data lives locally on this device. On iPhone Safari tap <strong>Share → Add to Home Screen</strong>; on Android Chrome tap <strong>Menu → Install app</strong>.</p>
         </div>
       </div>
@@ -1385,7 +1385,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `seedbook-backup-${toISODate(todayLocal())}.json`;
+        a.download = `shaley-gardens-backup-${toISODate(todayLocal())}.json`;
         a.click();
         URL.revokeObjectURL(url);
         showToast('Backup downloaded!');
@@ -1934,7 +1934,17 @@
 
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
+      const hadController = !!navigator.serviceWorker.controller;
+      let refreshing = false;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        if (!hadController || refreshing) return;
+        refreshing = true;
+        window.location.reload();
+      });
+      navigator.serviceWorker
+        .register('./sw.js', { updateViaCache: 'none' })
+        .then((reg) => reg.update().catch(() => {}))
+        .catch(() => {});
     });
   }
 

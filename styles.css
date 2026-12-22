@@ -272,10 +272,11 @@ body {
 
 .mobile-brand-name {
   font-family: var(--font-display);
-  font-size: 1.18rem;
+  font-size: 1.04rem;
   font-weight: 600;
   color: var(--forest);
   letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
 .topbar-actions {

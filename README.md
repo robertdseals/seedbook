@@ -1,4 +1,4 @@
-# Seedbook — Garden Planner & Journal (PWA)
+# Shaley Gardens — Garden Planner & Journal (PWA)
 
 An offline-first, mobile-friendly garden planner that tracks:
 - Custom location, USDA hardiness zone, and frost dates (with US ZIP estimator & frost-free toggle)

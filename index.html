@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Seedbook — Garden Planner &amp; Journal</title>
+  <meta name="description" content="Offline-first mobile garden app for seed starting, direct sowing schedules, local frost dates, plant care requirements, seed packet inventory, and problem/harvest tracking." />
+  <meta name="theme-color" content="#234232" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Seedbook" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Primary navigation">
+      <div class="brand">
+        <img src="./assets/icon-192.png" alt="Seedbook sprout icon" class="brand-icon" />
+        <div>
+          <div class="brand-name">Seedbook</div>
+          <div class="brand-sub">Garden Field Journal</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav"></nav>
+
+      <div class="sidebar-location">
+        <button class="location-card-btn" id="sidebarSettingsBtn" type="button">
+          <span class="loc-zone-pill" id="sidebarZonePill">6b</span>
+          <span class="loc-text">
+            <span class="loc-name" id="sidebarLocName">My Garden</span>
+            <span class="loc-frost" id="sidebarFrostLine">Last frost Apr 15</span>
+          </span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Column -->
+    <div class="main-col">
+      <!-- Mobile Top Bar -->
+      <header class="mobile-topbar">
+        <div class="mobile-brand">
+          <img src="./assets/icon-192.png" alt="Seedbook" />
+          <span class="mobile-brand-name">Seedbook</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="zone-chip-btn" id="mobileZoneBtn" type="button" aria-label="Configure growing zone and frost dates">
+            <span id="mobileZoneLabel">Zone 6b</span>
+          </button>
+          <button class="icon-btn" id="mobileSettingsBtn" type="button" aria-label="Open settings and backup">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main class="content-wrap" id="appView" tabindex="-1"></main>
+    </div>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav" id="bottomNav" aria-label="Mobile navigation"></nav>
+  </div>
+
+  <!-- Modal Portal -->
+  <div id="modalRoot"></div>
+  <!-- Toast Portal -->
+  <div id="toastRoot" aria-live="polite"></div>
+
+  <script src="./data/zones.js"></script>
+  <script src="./data/plants.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
